@@ -39,10 +39,36 @@ const projects = [
     name:'OPPO 五月心意獻禮', type:'電商活動', cover:'may',
     text:'用花朵與氣泡包圍當期主打商品，再把禮物盒變成抽獎活動的主角。兩張商店橫幅共享同一組粉色調，分別帶出選購與開獎。',
     images:[['may','五月心意獻禮電商橫幅'],['may-play','五月禮遇幸運開獎活動視覺']]
+  },
+  {
+    name:'2023 公司過年賀卡', type:'OPPO 台灣｜節慶設計', cover:'rabbit',
+    text:'把 OPPO 的字母拆開再組合，用圓弧勾出兔子的身體，再添上一雙細長的耳朵。灰色底紙襯出粉紅色的漸層，四角的小花與新年祝福圍成一圈。第一張為紙張與光影的情境示意，第二張是直式賀卡原稿。',
+    images:[['rabbit','兔年賀卡與粉色紙卷的情境示意'],['rabbit-art','OPPO 台灣 2023 兔年賀卡原稿']]
+  },
+  {
+    name:'2024 Reno11 內部動員會', type:'OPPO 台灣｜活動主視覺', cover:'reno11',
+    text:'兩道立體結構交錯成「11」，一道光沿著人物前進的方向穿過畫面，呼應「創新進取，共創輝煌」。從橫式電視牆換到直式入口背板時，標題移到上方，保留人物與光束的方向。',
+    images:[['reno11','Reno11 動員會主視覺燈箱情境示意'],['reno11-screen','2024 OPPO Reno11 系列內部動員會電視牆橫式設計'],['reno11-entry','進場處背板直式設計']]
+  },
+  {
+    name:'英業達文化牆', type:'空間與資訊設計', cover:'inventec',
+    text:'從左側的 AI Center 字樣出發，光束引導視線走向右側的環形圖。紅、藍、紫三個區域分別呈現智慧製造、智慧醫療與自主機器。遠看先辨認領域，走近再讀每一項應用。第二張為牆面情境示意。',
+    images:[['inventec-art','英業達 AI Center 文化牆完整主視覺'],['inventec','金屬百葉牆上的文化牆情境示意']]
   }
 ];
 const deck = $('.deck'), menu = $('#menu'), film = $('#film'), catalog = $('#catalog'), detail = $('#detail');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// Draw each annotation once, as its paragraph comes into view.
+if ('IntersectionObserver' in window && !reduce.matches) {
+  const accents = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('annotated');
+      accents.unobserve(entry.target);
+    }
+  }, {rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.bio-copy p').forEach(p=>accents.observe(p));
+}
 const asset = name => 'assets/work/' + name + '.webp';
 const num = n => String(n).padStart(2,'0');
 const wrap = n => (n + projects.length) % projects.length;
