@@ -1,338 +1,159 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant" data-type="service" data-motion data-buttons="solid">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>戴璽晏 John | Portfolio & Resume</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --primary: #54b5a6; --dark: #2c3e50; --light: #f8f9fa; --gray: #6c757d; --white: #ffffff; }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Sans TC', sans-serif; background-color: var(--light); color: var(--dark); line-height: 1.6; scroll-behavior: smooth; }
-        
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 8%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); letter-spacing: 2px; }
-        .nav-links { display: flex; align-items: center; gap: 2rem; }
-        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: 0.3s; font-size: 0.95rem; }
-        .nav-links a:hover { color: var(--primary); }
-        
-        header { padding: 6rem 8%; background: var(--white); display: flex; align-items: center; justify-content: center; gap: 4rem; flex-wrap: wrap; }
-        .profile-pic { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 8px solid var(--light); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .hero-text { max-width: 600px; }
-        .hero-text h1 { font-size: 3.5rem; margin-bottom: 0.2rem; color: var(--dark); }
-        .hero-text h2 { font-size: 1.4rem; color: var(--primary); font-weight: 400; margin-bottom: 1.5rem; }
-        .tags { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-        .tag { background: var(--light); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; color: var(--gray); font-weight: 500; }
-        .intro-text { color: var(--gray); font-size: 0.95rem; margin-bottom: 1rem; }
-        .intro-en { font-size: 0.9rem; color: #999; font-style: italic; line-height: 1.5; }
-        
-        .section-title { text-align: center; font-size: 2.2rem; margin: 5rem 0 3rem; position: relative; padding-bottom: 1rem; }
-        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background: var(--primary); }
-
-        .resume-container { max-width: 1100px; margin: 0 auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
-        @media (max-width: 850px) { .resume-container { grid-template-columns: 1fr; } .hero-text { text-align: center; } header { text-align: center; } .tags { justify-content: center; } }
-        
-        .timeline-item { border-left: 2px solid #eee; padding-left: 2rem; margin-bottom: 2.5rem; position: relative; }
-        .timeline-item::before { content: ''; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; }
-        .timeline-date { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
-        .timeline-title { font-size: 1.25rem; font-weight: 700; margin: 0.4rem 0; }
-        .company-name { color: var(--gray); font-size: 0.9rem; margin-bottom: 0.5rem; }
-        
-        .skill-card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); margin-bottom: 2rem; }
-        .skill-category h4 { color: var(--dark); margin-bottom: 1rem; font-size: 1.1rem; }
-        .skill-category ul { list-style: none; color: var(--gray); font-size: 0.95rem; }
-
-        .aside-experience { display: flex; flex-direction: column; }
-        .aside-item { padding-left: 2rem; margin-bottom: 2.5rem; position: relative; }
-        .aside-item .timeline-date { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
-        .aside-item .timeline-title { font-size: 1.2rem; font-weight: 700; margin: 0.4rem 0; }
-
-        .portfolio-container { max-width: 1200px; margin: 0 auto; padding: 0 5% 6rem; }
-        .masonry { column-count: 3; column-gap: 1.5rem; }
-        @media (max-width: 900px) { .masonry { column-count: 2; } }
-        @media (max-width: 600px) { .masonry { column-count: 1; } }
-        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: relative; cursor: pointer;}
-        .masonry-item img { width: 100%; display: block; }
-        .masonry-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.8)); opacity: 0; transition: 0.3s; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; color: white; }
-        .masonry-item:hover .masonry-overlay { opacity: 1; }
-
-        /* Lightbox Modal */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(8px); }
-        .portfolio-modal { display: flex; background: white; border-radius: 20px; width: 95%; max-width: 1200px; height: 90vh; overflow: hidden; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
-        @media (max-width: 768px) { .portfolio-modal { flex-direction: column; overflow-y: auto; } }
-        
-        /* 圖片容器與圖片縮放設定 */
-        .portfolio-modal-img { flex: 2; background: #f0f2f5; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: default; }
-        .portfolio-modal-img img { max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); transform-origin: center center; transition: transform 0.1s ease-out; }
-        
-        /* 縮放提示文字 */
-        .zoom-hint { position: absolute; top: 15px; left: 20px; background: rgba(255,255,255,0.8); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; color: var(--gray); pointer-events: none; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.05); font-weight: 500; }
-
-        .portfolio-modal-info { flex: 1; padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid #eee; background: white; z-index: 5;}
-        .portfolio-modal-title { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; font-weight: 700; line-height: 1.3; }
-        .portfolio-modal-desc { color: var(--gray); font-size: 1.05rem; line-height: 1.7; }
-        .close-view-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; color: var(--gray); cursor: pointer; z-index: 10; width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: 0.3s; }
-        .close-view-btn:hover { color: var(--dark); transform: scale(1.1); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Dai 戴璽晏｜品牌形象設計總監</title>
+<meta name="description" content="我是戴璽晏。從 3D 動畫、廣告拍攝到品牌管理，這裡收錄我在 OPPO、HONOR 的產品視覺、活動影像和品牌設計作品。">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta property="og:type" content="website"><meta property="og:title" content="John Dai 戴璽晏｜品牌形象設計總監">
+<meta property="og:description" content="從動畫到品牌管理，探索戴璽晏的職涯與八件精選作品。">
+<meta property="og:image" content="share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10100e">
+<link rel="icon" href="jd.svg">
+<link rel="preload" href="assets/fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/title-tc.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/moments/lines-rise/moment.css">
+<link rel="stylesheet" href="edition.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="edition.js" defer></script>
+<noscript>
+<style>
+.menu-button,.deck,.inspect,.pager,.index-link,.cinema{display:none}
+.fallback{display:grid;gap:12px;margin-top:24px}
+.fallback img{width:100%}
+</style>
+</noscript>
 </head>
 <body>
+<!-- Service portfolio. The user's two references set the palette, cutout composition, type, full screen menu and photo stack. -->
 
-    <nav>
-        <div class="logo">JOHN DAI</div>
-        <div class="nav-links">
-            <a href="#resume">經歷</a>
-            <a href="#portfolio">作品</a>
-        </div>
-    </nav>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
+   <path transform="scale(.0009765625 .000651041667)" d="M198 1260 L206 1141 Q209 1113 238 1090 L239 979 L229 973 L233 920 L238 912 L236 891 L246 877 L244 864 Q232 858 240 845 Q236 827 253 809 Q237 757 254 706 Q253 660 268 608 Q278 557 301 541 Q350 509 410 482 L422 467 Q421 447 402 427 Q380 401 372 352 L369 330 L365 301 L366 293 L362 286 L364 282 L360 274 L361 267 L358 255 L360 242 L362 240 L365 219 Q369 201 389 184 L389 180 L400 172 L409 160 L421 153 L428 145 L424 143 L440 140 L451 136 L463 134 L473 132 L488 132 L492 128 L505 130 L512 128 L526 134 L536 144 L542 154 L552 151 L565 155 L561 157 L572 162 L575 170 L581 173 L578 175 L591 184 L598 195 L604 207 L605 217 L611 229 L612 253 L615 262 L613 275 L609 285 L607 297 L605 306 L603 317 Q610 343 598 364 Q594 373 583 373 L579 387 L577 416 L584 419 L596 441 L622 464 C665 481 726 526 768 555 Q808 581 813 682 Q828 731 823 798 Q839 859 834 898 L823 911 Q847 924 831 951 L824 959 Q839 974 812 991 L810 1005 L795 1057 L780 1060 L762 1107 L762 1203 L785 1328 L725 1317 L704 1381 L708 1536 H252 L229 1231Z"/>
+  </clipPath>
+  <path id="spark" d="M0 -30 Q2 -2 23 0 Q2 2 0 30 Q-2 2 -23 0 Q-2 -2 0 -30"/>
+  <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16H29M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+ </defs>
+</svg>
+<header class="mast wrap nav"><a class="skip-link" href="#top">跳至主要內容</a>
+ <a class="logo" href="#top" aria-label="John Dai 戴璽晏，回首頁"><img alt="" src="jd.svg" width="58" height="40">戴璽晏</a>
+ <nav aria-label="主要導覽"><a href="#about">關於我</a><a href="#experience">職涯經歷</a><a href="#work">精選作品</a></nav>
+<button class="menu-button" aria-expanded="false" aria-controls="menu" aria-label="開啟選單">MENU <span></span></button></header>
 
-    <header>
-        <div class="profile-container">
-            <img src="image/1190654 Dai.jpg" alt="戴璽晏 John" class="profile-pic" onerror="this.src='https://via.placeholder.com/220?text=John+Dai'">
-        </div>
-        <div class="hero-text">
-            <h1>戴璽晏 <span style="font-weight: 300; font-size: 2.5rem;">John</span></h1>
-            <h2>Brand Manager / Visual Director / 3D Animator</h2>
-            <div class="tags">
-                <span class="tag">品牌形象</span>
-                <span class="tag">視覺設計</span>
-                <span class="tag">影像剪輯</span>
-                <span class="tag">3D動畫</span>
-            </div>
-            <p class="intro-text">
-                本人抗壓性強，富有責任心，並擁有超過十年帶領視覺團隊的經驗，能幫助公司或企業建立形象、有效率地達成目標。本身理解力及創作力佳，工作效率高。擅長解決問題，能以經驗快速剖析反饋。
-            </p>
-            <p class="intro-en">
-                Highly resilient and responsible professional with over a decade of experience leading visual design teams. Proven track record in establishing brand identities and achieving organizational goals efficiently. Possess strong creative intuition and execution skills. Expert problem solver capable of providing rapid, experience-driven insights.
-            </p>
-        </div>
-    </header>
-
-    <h3 class="section-title" id="resume">Experience & Education</h3>
-    <section class="resume-container">
-        <aside class="aside-experience">
-            <div class="skill-card">
-                <div class="skill-category">
-                    <h4>專業技能</h4>
-                    <ul>
-                        <li>品牌形象 / 行銷企劃</li>
-                        <li>產品規劃 / 視覺指導</li>
-                        <li>3D 動畫建模與後製</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="aside-item">
-                <div class="timeline-date">2008</div>
-                <div class="timeline-title">輔仁大學 應用美術系</div>
-                <div class="company-name">電腦動畫組畢業</div>
-                <p style="font-size: 0.9rem; color: var(--gray);">入圍2007金犢獎</p>
-            </div>
-            <div class="aside-item">
-                <div class="timeline-title">彰化高中</div>
-            </div>
-        </aside>
-
-        <main>
-            <div class="timeline-item">
-                <div class="timeline-date">2020 - PRESENT</div>
-                <div class="timeline-title">品牌資深經理 Brand Manager</div>
-                <div class="company-name">OPPO台灣 (薩摩亞商新茂環球)</div>
-                <p>品牌形象、品牌視覺設計、品牌行銷。轉職兼任品牌經理，參與產品專案的行銷企劃，從名稱命名到行銷策略，下至視覺設計，皆一手包辦。</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">2014 - 2020</div>
-                <div class="timeline-title">設計主管 Visual Director</div>
-                <div class="company-name">OPPO台灣 (薩摩亞商新茂環球)</div>
-                <p>協助品牌形象建立及透過設計思維協助達成業績目標。任期間協助品牌從剛進入台灣市場的沒沒無聞，到穩居台灣市場前三名。</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">2014</div>
-                <div class="timeline-title">視覺設計師 Visual Designer</div>
-                <div class="company-name">活動情報有限公司</div>
-                <p>負責 3D 動畫及平面設計、企劃，並開始參與活動企劃、行銷企劃等層面。</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">2009 - 2014</div>
-                <div class="timeline-title">3D動畫設計師 / 動畫監製</div>
-                <div class="company-name">第四象限廣告有限公司</div>
-                <p>3D 動畫及 MV 影像後製、影像廣告製作。參與大型政府標案（如基隆海生館）、商業展覽沉浸式與裸視 3D 動畫。於 2011 年升職動畫監製帶領團隊。</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">2007</div>
-                <div class="timeline-title">實習生 Animation Intern</div>
-                <div class="company-name">森鴻影像有限公司</div>
-                <p>參與影像後製工作、3D 動畫建模及 MV 影像後製。</p>
-            </div>
-        </main>
-    </section>
-
-    <h3 class="section-title" id="portfolio">Work Portfolio</h3>
-    <section class="portfolio-container">
-        <div class="masonry" id="portfolio-grid">
-            
-            <div class="masonry-item">
-                <img src="image/作品集補充.jpg" alt="平面作品">
-                <div class="masonry-overlay">
-                    <div class="masonry-title">平面作品</div>
-                    <div class="masonry-desc">OPPO時期相關平面設計</div>
-                </div>
-            </div>
-
-            <div class="masonry-item">
-                <img src="image/作品集補充頁_企業形象設計經驗_0.jpg" alt="企業形象設計">
-                <div class="masonry-overlay">
-                    <div class="masonry-title">企業形象設計</div>
-                    <div class="masonry-desc">任職企業期間相關設計作品精選</div>
-                </div>
-            </div>
-
-            <div class="masonry-item">
-                <img src="image/作品集補充頁_大型專案設計_0.jpg" alt="大型專案設計">
-                <div class="masonry-overlay">
-                    <div class="masonry-title">大型專案設計</div>
-                    <div class="masonry-desc">帶領團隊完成大型專案設計</div>
-                </div>
-            </div>
-
-            <div class="masonry-item">
-                <img src="image/作品集補充頁_文創設計_0.jpg" alt="文創設計">
-                <div class="masonry-overlay">
-                    <div class="masonry-title">文創設計</div>
-                    <div class="masonry-desc">接案時齊之文化創意產業設計作品</div>
-                </div>
-            </div>
-
-            <div class="masonry-item">
-                <img src="image/作品集補充頁_企業設計經驗_0.jpg" alt="企業設計經驗">
-                <div class="masonry-overlay">
-                    <div class="masonry-title">企業設計經驗</div>
-                    <div class="masonry-desc">帶領視覺團隊相關設計作品精選</div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <div class="modal-overlay" id="viewModal">
-        <div class="portfolio-modal">
-            <div class="close-view-btn" onclick="closeViewModal()">&times;</div>
-            <div class="portfolio-modal-img" id="imgContainer">
-                <div class="zoom-hint">🔍 支援滾輪縮放 / 拖曳平移</div>
-                <img src="" id="viewImage" alt="作品大圖" draggable="false">
-            </div>
-            <div class="portfolio-modal-info">
-                <div class="portfolio-modal-title" id="viewTitle">作品標題</div>
-                <div class="portfolio-modal-desc" id="viewDesc">作品說明</div>
-            </div>
-        </div>
+<main id="top">
+ <section class="hero" data-enter aria-labelledby="name">
+  <div class="wrap cover">
+   <h1 id="name" aria-label="John Dai 戴璽晏，品牌形象設計總監" data-enter-whole>
+    <svg viewBox="0 0 1400 248" preserveAspectRatio="none" role="img" aria-label="John Dai"><text x="1" y="227" textLength="719" lengthAdjust="spacingAndGlyphs">JOHN</text><text x="828" y="227" textLength="569" lengthAdjust="spacingAndGlyphs">DAI</text></svg>
+   </h1>
+   <div class="portrait hero__media"><div class="cut"><img src="assets/john-blazer.jpg" width="1024" height="1536" alt="戴璽晏穿著黑色西裝外套的黑白肖像" data-source="client" fetchpriority="high"></div></div>
+   <svg class="orbit" aria-hidden="true" viewBox="0 0 1200 640" preserveAspectRatio="none">
+    <path d="M288 558C512 530 833 428 1038 302C1224 188 1137 156 935 193"/>
+    <use href="#spark" x="1024" y="310"/>
+   </svg>
+   <div class="intro">
+    <p class="title">品牌形象設計總監<span lang="en">Brand Design Director</span></p>
+    <p class="slogan"><strong>讓品牌，</strong><strong>有自己的表情。</strong></p>
+   </div>
+   <a class="down btn" href="#about" aria-label="向下捲動，關於我"><span>Scroll Down</span><i class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></i></a>
+  </div>
+ </section>
+ <section id="about" class="chapter section" data-moment="lines-rise" aria-labelledby="about-title">
+  <div class="wrap bio">
+   <div class="chapter-line"><span>01 &nbsp; / &nbsp; ABOUT</span><span>關於我</span></div>
+   <h2 id="about-title">從動畫到品牌管理</h2>
+   <div class="bio-copy mo-lr__follow">
+    <p>我是戴璽晏，做了超過 15 年的視覺設計。做動畫時，我在意鏡頭停在哪一格。後來帶品牌團隊，我開始想，觀眾離開現場，還會記得哪一個畫面？</p>
+    <a class="action" href="#work">查看精選作品<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <noscript><video src="assets/work/reno.mp4" poster="assets/work/film-poster.webp" controls playsinline preload="none"></video></noscript><button class="cinema" aria-label="播放 OPPO Reno10 沉浸式發表會影片">
+    <picture><source media="(max-width:740px)" srcset="assets/work/film-poster-sm.webp"><img src="assets/work/film-poster.webp" width="1920" height="1080" loading="lazy" alt="OPPO Reno10 發表會環景投影中的表演者" data-source="client"></picture>
+    <span class="play"><svg viewBox="0 0 22 24" aria-hidden="true"><path fill="currentColor" d="M3 1L21 12 3 23Z"/></svg></span>
+    <span class="film-name">Reno10 &nbsp; / &nbsp; 00:30</span>
+   </button>
+  </div>
+ </section>
+ <section class="chapter section" id="experience" aria-labelledby="career-title">
+  <div class="wrap career">
+   <div class="chapter-line"><span>02 &nbsp; / &nbsp; EXPERIENCE</span><span>職涯經歷</span></div>
+   <div class="resume">
+    <div class="career-heading"><h2 id="career-title">職涯經歷</h2>
+     <p>輔仁大學應用美術系<br>電腦動畫組，2008 年畢業</p>
     </div>
-
-    <script>
-        const grid = document.getElementById('portfolio-grid');
-        const viewModal = document.getElementById('viewModal');
-        const viewImage = document.getElementById('viewImage');
-        const viewTitle = document.getElementById('viewTitle');
-        const viewDesc = document.getElementById('viewDesc');
-        const imgContainer = document.getElementById('imgContainer');
-
-        // 縮放與平移變數
-        let scale = 1;
-        let panning = false;
-        let pointX = 0;
-        let pointY = 0;
-        let startX = 0;
-        let startY = 0;
-
-        // 打開 Modal
-        grid.addEventListener('click', function(e) {
-            const item = e.target.closest('.masonry-item');
-            if (item) {
-                const imgSrc = item.querySelector('img').src;
-                const titleText = item.querySelector('.masonry-title').innerText;
-                const descText = item.querySelector('.masonry-desc').innerText;
-
-                viewImage.src = imgSrc;
-                viewTitle.innerText = titleText;
-                viewDesc.innerText = descText;
-                viewModal.style.display = 'flex';
-                
-                // 重設縮放狀態
-                resetZoom();
-            }
-        });
-
-        // 關閉 Modal
-        function closeViewModal() { 
-            viewModal.style.display = 'none'; 
-            viewImage.src = ''; 
-            resetZoom();
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target === viewModal) closeViewModal();
-        });
-
-        // --- 滑鼠滾輪縮放邏輯 ---
-        imgContainer.addEventListener('wheel', (e) => {
-            e.preventDefault(); // 防止網頁上下捲動
-            const delta = e.deltaY * -0.005; // 調整縮放靈敏度
-            const newScale = Math.min(Math.max(1, scale + delta), 4); // 限制縮放比例：1倍 到 4倍
-
-            scale = newScale;
-            // 如果縮回 1 倍，讓圖片自動置中
-            if (scale === 1) {
-                pointX = 0;
-                pointY = 0;
-                imgContainer.style.cursor = 'default';
-            } else {
-                imgContainer.style.cursor = 'grab';
-            }
-            applyTransform();
-        });
-
-        // --- 滑鼠拖曳平移邏輯 ---
-        imgContainer.addEventListener('mousedown', (e) => {
-            if (scale > 1) {
-                e.preventDefault();
-                panning = true;
-                // 記錄滑鼠點擊起點與目前圖片位置的差值
-                startX = e.clientX - pointX;
-                startY = e.clientY - pointY;
-                imgContainer.style.cursor = 'grabbing';
-            }
-        });
-
-        imgContainer.addEventListener('mousemove', (e) => {
-            if (!panning) return;
-            e.preventDefault();
-            pointX = e.clientX - startX;
-            pointY = e.clientY - startY;
-            applyTransform();
-        });
-
-        imgContainer.addEventListener('mouseup', () => {
-            panning = false;
-            if (scale > 1) imgContainer.style.cursor = 'grab';
-        });
-
-        imgContainer.addEventListener('mouseleave', () => {
-            panning = false;
-            if (scale > 1) imgContainer.style.cursor = 'grab';
-        });
-
-        // 套用 CSS Transform
-        function applyTransform() {
-            // 這裡把 transition 關閉，讓拖曳時更滑順；若純縮放則由 CSS 控制
-            viewImage.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`;
-        }
-
-        // 重設縮放狀態函式
-        function resetZoom() {
-            scale = 1;
-            pointX = 0;
-            pointY = 0;
-            applyTransform();
-            imgContainer.style.cursor = 'default';
-        }
-    </script>
+    <div class="jobs">
+     <details name="career" open><summary><span>HONOR 台灣</span>品牌設計主管</summary><p>統籌台灣市場的品牌視覺與行銷設計，參與 HONOR 與味全龍的合作視覺提案。</p></details>
+     <details name="career"><summary><span>OPPO 台灣</span>品牌資深經理</summary><p>2020 年轉任品牌資深經理。從產品命名、行銷企劃到廣告拍攝，帶領設計團隊把同一個產品故事帶到官網、門市與發表會。</p></details>
+     <details name="career"><summary><span>OPPO 台灣</span>設計主管</summary><p>2014 至 2020 年。從 OPPO 進入台灣市場開始，建立在地的品牌視覺，規劃產品主視覺、通路陳列與行銷素材。</p></details>
+     <details name="career"><summary><span>活動情報</span>視覺設計師</summary><p>2014 年。負責活動的 3D 動畫與平面設計，並開始參與活動企劃和行銷規劃。</p></details>
+     <details name="career"><summary><span>第四象限廣告</span>3D 動畫師、動畫監製</summary><p>2009 至 2014 年。製作電視廣告、MV 後製與商展裸視 3D 動畫。2011 年升任動畫監製，帶領團隊完成展覽影像。</p></details>
+     <details name="career"><summary><span>森鴻影像</span>動畫實習生</summary><p>2007 年。在影像製作團隊學習 3D 建模與 MV 後製。</p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="work" class="chapter section" aria-labelledby="work-title">
+  <div class="wrap works">
+   <div class="chapter-line"><span>03 &nbsp; / &nbsp; SELECTED WORKS</span><span>精選作品</span></div>
+   <div class="showroom">
+    <div class="info">
+     <h2 id="work-title">精選作品</h2>
+     <div id="current" aria-live="polite" aria-atomic="true">
+      <p id="discipline">產品主視覺</p><h3 id="project-title">OPPO Find X9 Ultra 與 X9s</h3>
+     </div>
+     <button class="action inspect btn">查看專案<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <noscript><div class="fallback">
+     <img src="assets/work/find-station.webp" alt="OPPO Find X9 Ultra 站內燈箱示意">
+     <a href="assets/work/honor.webp">HONOR 600 系列</a>
+     <a href="assets/work/dream.webp">OPPO 尋夢者計畫</a>
+     <a href="assets/work/reno.mp4">OPPO Reno10 發表會</a>
+     <a href="assets/work/newyear.webp">OPPO 年節設計</a>
+     <a href="assets/work/flower.webp">花城廣州</a>
+     <a href="assets/work/lead.webp">OPPO 領航者計畫</a>
+     <a href="assets/work/may.webp">OPPO 五月心意獻禮</a>
+    </div></noscript>
+    <button class="deck" title="左右拖曳切換作品，點擊查看專案"><img src="assets/work/find-station.webp" srcset="assets/work/find-station-sm.webp 680w, assets/work/find-station.webp 1536w" sizes="(max-width:740px) 84vw, 49vw" width="680" height="440" loading="lazy" alt="OPPO Find X9 Ultra 站內燈箱情境示意"></button>
+    <div class="pager">
+     <button class="circle prev" aria-label="上一件作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <span class="count">01 / 08</span>
+     <button class="circle next" aria-label="下一件作品"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <button class="index-link btn">作品目錄 <span aria-hidden="true">＋</span></button>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="closing"><div class="wrap"><span>© 2026 John Dai 戴璽晏</span><a href="#top">回到頂端 ↑</a></div></footer>
+<dialog id="menu" aria-label="網站選單">
+ <div class="bar"><span>John Dai</span><button class="close">CLOSE &nbsp; ×</button></div>
+ <nav aria-label="章節">
+  <a href="#top"><span>00</span>首頁<b>Home</b></a>
+  <a href="#about"><span>01</span>關於我<b>About</b></a>
+  <a href="#experience"><span>02</span>職涯經歷<b>Experience</b></a>
+  <a href="#work"><span>03</span>精選作品<b>Selected Works</b></a>
+ </nav>
+</dialog>
+<dialog id="catalog" aria-label="作品目錄">
+ <div class="bar"><span>作品目錄</span><button class="close">關閉 &nbsp; ×</button></div>
+ <div class="directory"></div>
+</dialog>
+<dialog id="detail" aria-labelledby="case-title">
+ <div class="bar"><span id="case-label"></span><button class="close">關閉 &nbsp; ×</button></div>
+ <article><h2 id="case-title"></h2><p id="case-text"></p><div id="gallery"></div>
+ <button class="action another">下一件作品<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+</dialog>
+<dialog id="film" aria-label="Reno10 發表會影片">
+ <div class="bar"><span>OPPO Reno10</span><button class="close">關閉 &nbsp; ×</button></div>
+ <video playsinline controls preload="none" poster="assets/work/rena-b.webp" src="assets/work/reno.mp4" aria-label="Reno10 沉浸式記者會現場剪輯"></video>
+</dialog>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>
+
+
+
+
