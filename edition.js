@@ -36,11 +36,6 @@ const projects = [
     images:[['lead','領航者訓練營海報示意'],['lead-award','頒獎牌設計示意']]
   },
   {
-    name:'OPPO 五月心意獻禮', type:'電商活動', cover:'may',
-    text:'用花朵與氣泡包圍當期主打商品，再把禮物盒變成抽獎活動的主角。兩張商店橫幅共享同一組粉色調，分別帶出選購與開獎。',
-    images:[['may','五月心意獻禮電商橫幅'],['may-play','五月禮遇幸運開獎活動視覺']]
-  },
-  {
     name:'2023 公司過年賀卡', type:'OPPO 台灣｜節慶設計', cover:'rabbit',
     text:'把 OPPO 的字母拆開再組合，用圓弧勾出兔子的身體，再添上一雙細長的耳朵。灰色底紙襯出粉紅色的漸層，四角的小花與新年祝福圍成一圈。第一張為紙張與光影的情境示意，第二張是直式賀卡原稿。',
     images:[['rabbit','兔年賀卡與粉色紙卷的情境示意'],['rabbit-art','OPPO 台灣 2023 兔年賀卡原稿']]
@@ -81,7 +76,7 @@ function imageFor(key,alt,cover=false) {
     image.loading='lazy';
     image.sizes='(max-width:740px) 84vw, (max-aspect-ratio:11/10) 86vw, 49vw';
     const large=key==='dream'?'dream-cover':key;
-    const width=key==='dream'?1460:key==='rena'?960:key==='newyear'?1280:key==='may'?1520:1536;
+    const width=key==='dream'?1460:key==='rena'?960:key==='newyear'?1280:1536;
     image.srcset=asset(key+'-sm')+' 680w, '+asset(large)+' '+width+'w';
   }
   image.src=asset(key);
